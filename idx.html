@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth System</title>
+  <style>
+    *{box-sizing:border-box;font-family:Arial}
+    body{background:#0f172a;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+    .container{background:#1e293b;padding:30px;border-radius:12px;width:300px}
+    h2{text-align:center;margin-bottom:20px}
+    input{width:100%;padding:10px;margin:8px 0;border:none;border-radius:6px}
+    button{width:100%;padding:10px;margin-top:10px;background:#a78bfa;border:none;border-radius:6px;color:#fff;cursor:pointer}
+    button:hover{background:#7c3aed}
+    .switch{text-align:center;margin-top:10px;cursor:pointer;color:#a78bfa}
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 id="title">Register</h2>
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="submitForm()">Submit</button>
+  <p class="switch" onclick="toggleMode()">Already have an account? Login</p>
+</div>
+
+<script>
+let isLogin = false;
+
+function toggleMode(){
+  isLogin = !isLogin;
+  document.getElementById("title").innerText = isLogin ? "Login" : "Register";
+  document.querySelector(".switch").innerText = isLogin ? "Don't have an account? Register" : "Already have an account? Login";
+}
+
+async function submitForm(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const url = isLogin ? "http://localhost:3000/login" : "http://localhost:3000/register";
+
+  const res = await fetch(url,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({email,password})
+  });
+
+  const data = await res.json();
+
+  if(isLogin){
+    localStorage.setItem("token", data.token);
+    alert("Logged in successfully");
+  } else {
+    alert("Registered successfully");
+  }
+}
+
+
+</script>
+
+</body>
+</html>
